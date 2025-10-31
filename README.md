@@ -46,6 +46,8 @@ In professional database systems, this approach ensures that data operations are
 This project demonstrates how stored procedures can be effectively applied to automate inventory management operations.
 It emphasizes the role of procedural SQL in achieving consistency, efficiency, and maintainability within database systems.
 Through this approach, backend automation becomes reliable, scalable, and aligned with best practices in modern database management.
+<img width="1920" height="1080" alt="Screenshot (91)" src="https://github.com/user-attachments/assets/4404f174-8668-442e-9068-a9322c6d34b5" />
+
 
 
   done by:_
