@@ -1,0 +1,55 @@
+**Sample Execution Commands**
+
+**1. Adding New Products**
+Use the `AddProduct` procedure to insert products into the `Products` table.
+```sql
+EXEC AddProduct 'Laptop', 'Electronics', 60000.00, 10;
+EXEC AddProduct 'Mouse', 'Accessories', 800.00, 50;
+EXEC AddProduct 'Keyboard', 'Accessories', 1200.00, 30;
+EXEC AddProduct 'CPU', 'Accessories', 13000.00, 40;
+EXEC AddProduct 'Monitor', 'Accessories', 50000.00, 50;
+```
+**Explanation:**
+Each execution inserts a new record into the `Products` table with details such as name, category, price, and quantity.
+**2. Viewing All Products**
+After inserting products, view the complete product list to verify successful additions.
+sql
+SELECT * FROM Products;
+**Explanation**
+Displays all products currently stored in the database, along with stock quantities and creation dates
+**Updating Product Stock**
+Use the `UpdateStock` procedure to adjust inventory levels (add or remove stock).
+
+```sql
+-- Increase stock by 5 units for Product ID 1
+EXEC UpdateStock @ProductID = 1, @ChangeInQty = 5;
+
+-- Decrease stock by 10 units for Product ID 2
+EXEC UpdateStock @ProductID = 2, @ChangeInQty = -10;
+```
+**Explanation:**
+The first command increases the stock of the product with ID 1 (Laptop) by 5 units.
+The second reduces the stock of the product with ID 2 (Mouse) by 10 units.
+
+**Checking Stock for a Specific Product**
+Use the `CheckStock` procedure to retrieve the product name and its current quantity using **output parameters**.
+```sql
+DECLARE @PName NVARCHAR(100);
+DECLARE @Qty INT;
+
+EXEC CheckStock 
+    @ProductID = 1, 
+    @ProductName = @PName OUTPUT, 
+    @StockQty = @Qty OUTPUT;
+
+PRINT 'Product: ' + @PName + ' | Current Stock: ' + CAST(@Qty AS NVARCHAR);
+**Explanation:**
+The `CheckStock` procedure returns the product name and available stock for the given product ID.
+The values are stored in `@PName` and `@Qty`, which are displayed using a `PRINT` statement.
+
+**Final Verification**
+
+Run the following command to confirm all updates and check the final state of the inventory:
+
+```sql
+SELECT * FROM Products;
